@@ -23,6 +23,8 @@ jobs:
           node-version: "22"
       - name: Datos JSON válidos y salidas al día con fuente/ y datos/
         run: python3 herramientas/construir.py --comprobar
+      - name: Contenido, coherencia y cuaderno
+        run: node pruebas/ciencia.cjs
       - name: Manifiesto de integridad
         run: sha256sum -c --quiet MANIFIESTO-SHA256.txt
       - name: Dependencias de prueba

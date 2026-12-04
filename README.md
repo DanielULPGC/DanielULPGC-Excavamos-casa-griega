@@ -16,7 +16,7 @@ Diorama 3D interactivo de una excavación arqueológica para Educación Primaria
 
 ## Advertencias de contenido
 
-El yacimiento es inventado y no reproduce ningún corte real. Las casas se inspiran en las de Olinto (Cahill, 2002; Nevett, 1999) y la secuencia griega y romana en la de Paestum, pero se mezclan rasgos de sitios distintos. Las escalas son didácticas (los objetos pequeños se agrandan; la altura de los muros de adobe es una suposición declarada). Las reconstrucciones se muestran siempre como **ideas** (volúmenes azules discontinuos), nunca como evidencia.
+El yacimiento es inventado y no reproduce ningún corte real. Las casas se inspiran en las de Olinto (Cahill, 2002; Nevett, 1999) y la secuencia griega y romana en la de Paestum (Pedley, 1990), pero se mezclan rasgos de sitios distintos. Las escalas son didácticas (los objetos pequeños se agrandan; la altura de los muros de adobe es una suposición declarada). Las reconstrucciones se muestran siempre como **ideas** (volúmenes azules discontinuos), nunca como evidencia.
 
 ## Estructura del repositorio
 
@@ -30,6 +30,7 @@ vendor/fuentes/                    Fredoka y Atkinson Hyperlegible en WOFF2 (lic
 herramientas/construir.py          monta index.html y descargas/ a partir de fuente/ y datos/
 herramientas/manifiesto.py         genera el manifiesto SHA-256
 pruebas/pruebas_navegador.py       pruebas automáticas en Chromium (PASS/FAIL/BLOCKED/NOT_RUN)
+pruebas/ciencia.cjs                pruebas de contenido, coherencia y cuaderno (Node.js, sin navegador)
 .github/workflows/pruebas.yml      ejecuta las pruebas en cada cambio
 MANIFIESTO-SHA256.txt              huellas de integridad de todos los ficheros
 ```
@@ -45,6 +46,7 @@ MANIFIESTO-SHA256.txt              huellas de integridad de todos los ficheros
 ```bash
 python3 herramientas/construir.py
 python3 herramientas/manifiesto.py
+node pruebas/ciencia.cjs
 python3 pruebas/pruebas_navegador.py
 ```
 
@@ -59,12 +61,13 @@ Requisitos: Python 3.8+ y, para las pruebas, Playwright con Chromium y Pillow; N
 ```bash
 pip install playwright pillow && python3 -m playwright install chromium
 npm ci --ignore-scripts        # instala axe-core (opcional)
+node pruebas/ciencia.cjs
 python3 pruebas/pruebas_navegador.py
 ```
 
 Las pruebas comprueban: que no hay peticiones a servidores externos ni errores de JavaScript; que el validador de datos no detecta problemas y sí detecta errores sembrados a propósito; que la escena 3D se dibuja; las seis pestañas, las cuatro vistas de zona, las fichas de cada etiqueta, el cambio de idioma y la línea de tiempo; la accesibilidad automática (axe-core, WCAG 2.1 AA) en escritorio; la ausencia de desbordamiento horizontal a 390 px; y que el fichero sin conexión funciona con la red bloqueada.
 
-Última ejecución local (26-10-2026, Chromium con renderizado por software): **15 PASS, 0 FAIL**. Estas pruebas son automáticas y no sustituyen la prueba con alumnado ni la evaluación con personas usuarias de lectores de pantalla.
+Última ejecución local (versión 6.1.1, 03-12-2026, Chromium con renderizado por software): **15 PASS, 0 FAIL**; `ciencia.cjs`: PASS. Estas pruebas son automáticas y no sustituyen la prueba con alumnado ni la evaluación con personas usuarias de lectores de pantalla.
 
 ## Publicar con GitHub Pages
 
@@ -84,9 +87,12 @@ Véase [LICENCIA.md](LICENCIA.md). Componentes de terceros: Three.js r128 (MIT, 
 
 ## Referencias de la base arqueológica
 
+- Bayliss, A. y Marshall, P. (2022). *Radiocarbon Dating and Chronological Modelling: Guidelines and Best Practice*. Historic England.
 - Cahill, N. (2002). *Household and City Organization at Olynthus*. Yale University Press.
 - Nevett, L. C. (1999). *House and Society in the Ancient Greek World*. Cambridge University Press.
 - Harris, E. C. (1989). *Principles of Archaeological Stratigraphy* (2.ª ed.). Academic Press.
+- Pedley, J. G. (1990). *Paestum: Greeks and Romans in Southern Italy*. Thames and Hudson.
+- Schiffer, M. B. (1986). Radiocarbon dating and the "old wood" problem: The case of the Hohokam chronology. *Journal of Archaeological Science, 13*(1), 13-30. https://doi.org/10.1016/0305-4403(86)90024-5
 - Zeder, M. A. y Lapham, H. A. (2010). Assessing the reliability of criteria used to identify postcranial bones in sheep, *Ovis*, and goats, *Capra*. *Journal of Archaeological Science, 37*, 2887-2905. https://doi.org/10.1016/j.jas.2010.06.032
 - Evershed, R. P. (2008). Organic residue analysis in archaeology: the archaeological biomarker revolution. *Archaeometry, 50*(6), 895-924. https://doi.org/10.1111/j.1475-4754.2008.00446.x
 - *The London Charter for the Computer-Based Visualisation of Cultural Heritage* (2009), versión 2.1.

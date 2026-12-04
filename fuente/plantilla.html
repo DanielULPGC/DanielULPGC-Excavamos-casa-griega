@@ -956,11 +956,14 @@ function validarYacimiento(){
   CORR.forEach(function(r,i){
     r[1].concat(r[3]).forEach(function(id){ if(!hay(id)) e.push('correlación '+(i+1)+': la capa «'+id+'» no existe'); });
     if(PKEY.indexOf(r[5])<0) e.push('correlación '+(i+1)+': la época «'+r[5]+'» no existe');
+    idiomas.forEach(function(l){ if(!TXT[l].conj||!TXT[l].conj.corrWhy||!TXT[l].conj.corrWhy[r[6]]) e.push('correlación '+(i+1)+': falta la explicación «'+r[6]+'» en «'+l+'»'); });
   });
   Object.keys(LPH).forEach(function(id){ if(!hay(id)) e.push('cronología: la capa «'+id+'» no existe'); });
   EPOCA_Q.forEach(function(q){ if(!FINDS[q.f]) e.push('reto de épocas: el hallazgo «'+q.f+'» no existe'); if(PKEY.indexOf(q.k)<0) e.push('reto de épocas: la época «'+q.k+'» no existe'); });
   CORR_Q.forEach(function(q){ if(!q.custom && !hay(q.id)) e.push('reto de correlación: la capa «'+q.id+'» no existe'); });
   Object.keys(NB_KEY).forEach(function(id){ if(!FINDS[id]) e.push('cuaderno: el hallazgo «'+id+'» no existe'); });
+  Object.keys(NB_KEY).forEach(function(id){ if(TXT.es.nb.uses && !TXT.es.nb.uses[NB_KEY[id].use]) e.push('cuaderno: el uso «'+NB_KEY[id].use+'» de «'+id+'» no existe'); });
+  idiomas.forEach(function(l){ Object.keys((TXT[l].nb&&TXT[l].nb.openUse)||{}).forEach(function(id){ if(!NB_KEY[id]) e.push('cuaderno: «openUse» cita «'+id+'», que no está en el cuaderno ('+l+')'); }); });
   ORDER_OK.forEach(function(id){ if(!hay(id)) e.push('reto de orden: la capa «'+id+'» no existe'); });
   MISSIONS_OK.forEach(function(m,i){ m.ok.forEach(function(id){ if(!FINDS[id]) e.push('misión '+(i+1)+': el hallazgo «'+id+'» no existe'); }); });
   Object.keys(FWIN).forEach(function(id){ if(!hay(id)) e.push('secuencia: la capa «'+id+'» no existe'); });
@@ -1783,6 +1786,7 @@ function renderTime(){
 var NB_FINDS=ORDER.filter(function(id){ return FINDS[id].kind==='ancient'; });
 var nbData={}, nbStore=true;
 try{ localStorage.setItem('__excava','1'); localStorage.removeItem('__excava'); nbData=JSON.parse(localStorage.getItem('excavaCuaderno')||'{}')||{}; }catch(e){ nbStore=false; nbData={}; }
+Object.keys(nbData).forEach(function(k){ if(nbData[k] && nbData[k].use==='datar') nbData[k].use='nose'; }); /* 6.1: «datar» deja de ser un uso antiguo */
 var nb={open:null, fb:null, confirmClear:false, copyText:null, msg:null};
 function nbPersist(){ try{ localStorage.setItem('excavaCuaderno',JSON.stringify(nbData)); }catch(e){ nbStore=false; } }
 function nbCount(){ return NB_FINDS.filter(function(id){ return nbData[id]; }).length; }
@@ -1821,7 +1825,7 @@ function renderNbForm(id){
   if(nb.fb && nb.fb.id===id){
     if(nb.fb.need){ h+='<p class="fb no" role="alert">'+esc(n.need)+'</p>'; }
     else {
-      var arch=n.uses[nb.fb.arch], msg=nb.fb.use==='same'?n.useSame:nb.fb.use==='nose'?n.useNose:n.useDiff;
+      var arch=n.uses[nb.fb.arch], msg=(n.openUse && n.openUse[id]) || (nb.fb.use==='same'?n.useSame:nb.fb.use==='nose'?n.useNose:n.useDiff);
       h+='<div class="fbwrap" id="nbFb" tabindex="-1" role="status"><p class="fb '+(nb.fb.matOk?'ok':'no')+'">'+esc(nb.fb.matOk?n.matOk:n.matNo)+'</p><p class="fb">'+esc(fmt(msg,{x:arch}))+'</p></div>';
       var nxt=NB_FINDS.filter(function(x){ return x!==id && !nbData[x]; })[0];
       h+='<div class="actions"><button type="button" class="btn" data-nbback="1">'+esc(n.back)+'</button>'+(nxt?'<button type="button" class="btn primary" data-nbopen="'+nxt+'">'+esc(n.nextPending)+'</button>':'')+'</div>';

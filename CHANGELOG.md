@@ -8,6 +8,7 @@
 - Cuaderno: la migración de «Para poner fecha» se aplica a todos los hallazgos (antes solo al carbón); devoluciones con «Uso:» en ES y EN.
 - Validador: comprueba que cada correlación tiene su explicación en cada idioma y que los usos y `openUse` del cuaderno existen.
 - Pruebas: `pruebas/ciencia.cjs` (contenido, coherencia y cuaderno) se añade a la integración continua.
+- Integración continua: acciones de GitHub actualizadas a versiones que se ejecutan con Node.js 24 (checkout v5, setup-python v6, setup-node v5, upload-artifact v6).
 
 ## 6.1 · primer bloque de correcciones científicas (candidata, sin publicar)
 - Fechas marcadas como «Escenario»; separación entre orden relativo y fecha.
